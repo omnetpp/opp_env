@@ -70,6 +70,25 @@ To open a shell prompt where you can use the recently installed Simu5G model, ty
 > If you frequently install new versions of OMNeT++ and/or simulation models, it's recommended to
 > run `nix store gc` periodically to reclaim disk space occupied by older, unused dependencies.
 
+## Download Statistics
+
+After downloading a project, `opp_env` reports it anonymously to
+oppenv.omnetpp.org: which project and version was downloaded, and on which
+platform. This shows which projects the user community is interested in, so
+we can help the community where it is most needed: for example, reviving an
+unmaintained model that is still in demand, or helping the developers of an
+active project. Before its first download, `opp_env` prints a notice about
+this. What exactly is recorded is described in the privacy policy at
+https://oppenv.omnetpp.org/privacy.
+
+To opt out, set the `OPP_ENV_NO_TELEMETRY` (or `DO_NOT_TRACK`) environment
+variable to any non-empty value:
+
+    export OPP_ENV_NO_TELEMETRY=1
+
+If the server cannot be reached, the download is simply not counted; the
+report never makes an installation fail.
+
 ## Available Packages
 
 To see the list of available packages, type: `opp_env list`. The output from `opp_env list` from October 31, 2024:

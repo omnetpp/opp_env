@@ -69,7 +69,9 @@
         project has been downloaded successfully, opp_env sends a short report to
         <code>https://oppenv.omnetpp.org/report</code>. The report contains no URL,
         only the data listed below. Nothing is sent
-        when installing from local copies (<code>--local</code>).
+        when installing from local copies (<code>--local</code>). Before its first
+        download, opp_env prints a notice that says so and how to opt out (not in CI
+        systems, where nobody would read it).
       </p>
 
       <h2>What is recorded</h2>

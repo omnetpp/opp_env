@@ -10,6 +10,14 @@
   project. A one-time notice is printed before the first download. Set
   `OPP_ENV_NO_TELEMETRY=1` to opt out. See https://oppenv.omnetpp.org/privacy.
 
+### Database (Frameworks and Models)
+
+- simu5g: added simu5g-1.8.2. It is a bug fix release which, like simu5g-1.8.1,
+  requires inet-4.7 and omnetpp-6.4 or 6.5. Only one of its fixes changes
+  simulation results (lower uplink delays for UEs, mainly NR ones, whose
+  traffic has gaps between its packets); the others are for simulations that
+  aborted or could not start. `simu5g-latest` now resolves to this version.
+
 
 ## 0.36.3.261123
 
@@ -292,7 +300,7 @@
 - omnetpp: added the `qt6ct` tool to the shell (in 6.2.0 only) so it is possible
   to set and configure the themeing of Qtenv.
 - omnetpp: projects not installed by opp_env are no longer closed when the IDE is started.
-- omnetpp: on 6.0 and later, the PARSIM support is enabled 
+- omnetpp: on 6.0 and later, the PARSIM support is enabled
 - added inbaversim 0.2.0
 
 ## 0.34.0.250714
@@ -429,7 +437,7 @@
 
 - omnetpp: report error for unsupported platforms (versions earlier than 6.0 on Apple Silicon)
 - inet: added version 4.5.4
-- inet: smoke test works now in both debug and release 
+- inet: smoke test works now in both debug and release
 - inet: adjusted smoke test command
 - inet: use lower case inet lib name before 3.0 in smoke tests
 - veins-5.2: removed omnetpp-6 and corresponding inet versions as it didn't work
@@ -439,7 +447,7 @@
 - opencv2x_artery: fixed build command
 - gradys: fixed smoke test commands
 - libara: fixed patch command
-- mixim: smoke test works now in both debug and release 
+- mixim: smoke test works now in both debug and release
 
 ## 0.31.0.241018
 
@@ -454,7 +462,7 @@
 
 - omnetpp: removed optional `bear` package as it was causing build issues on macOS/x86_64
 - omnetpp: fixed a qtenv issue for omnetpp 6.0.3 on macOS/x86_64 - `QT_PLUGIN_PATH` was overwritten by `setenv`
-- oppbsd: only build in debug (it was built in debug twice) 
+- oppbsd: only build in debug (it was built in debug twice)
 - obs: only build in debug (it was built in both but only tested in debug)
 - updated sim-time-limit for some smoke tests
 

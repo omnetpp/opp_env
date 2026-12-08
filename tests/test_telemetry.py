@@ -246,7 +246,8 @@ class NoticeBeforeDownloadTest(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
         opp_env.Workspace.init_workspace(self.dir.name)
-        self.workspace = opp_env.Workspace(self.dir.name)
+        with mock.patch.object(opp_env, "detect_nix"):
+            self.workspace = opp_env.Workspace(self.dir.name)
         self.project = opp_env.resolve_projects(["omnetpp-6.1.0"])[0]
 
     def shown(self, env={}, local=False):

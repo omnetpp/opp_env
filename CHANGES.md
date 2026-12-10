@@ -1,3 +1,14 @@
+## Unreleased
+
+### Database (Frameworks and Models)
+
+- simu5g: added simu5g-1.9.0. It is a major release that restructures the radio
+  stack around a network-level radio medium, fixes defects found in a review of
+  the channel model, the PHY and the MAC against the 3GPP specifications, and
+  adds the TR 38.901 Indoor Factory scenario. `simu5g-latest` now resolves to
+  this version.
+
+
 ## 0.37.0.261208
 
 ### opp_env

@@ -54,6 +54,7 @@ def get_simu5g_project_description(simu5g_version, inet_versions, omnetpp_versio
 
 def get_project_descriptions():
     return [ get_simu5g_project_description(simu5g_version, inet_versions, omnetpp_versions) for simu5g_version, inet_versions, omnetpp_versions in [
+        ["1.9.0", ["4.7.*"], ["6.5.*", "6.4.*"]],
         ["1.8.2", ["4.7.*"], ["6.5.*", "6.4.*"]],
         ["1.8.1", ["4.7.*"], ["6.5.*", "6.4.*"]],
         ["1.8.0", ["4.7.*"], ["6.5.*", "6.4.*"]],

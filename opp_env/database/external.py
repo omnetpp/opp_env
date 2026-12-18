@@ -982,6 +982,41 @@ def get_project_descriptions():
         },
 
         {
+            "name": "simcan2fog", "version": "1.2.0",
+            "description": "A simulation platform for modelling and simulating cloud, fog and edge computing environments, based on Simcan2Cloud",
+            "metadata": {
+                "catalog_url": "https://omnetpp.org/download-items/Simcan2Fog.html",
+            },
+            "smoke_test_commands": [
+                r"""cd simulations/EdgeScenario""",
+                r"""s2f --$BUILD_MODE -u Cmdenv -c targetDc""",
+            ],
+            "required_projects": {"omnetpp": ["6.3.*"], "inet": ["4.5.4"]},
+            "setenv_commands": [
+                r"""export OMNETPP_IMAGE_PATH="$OMNETPP_IMAGE_PATH:$SIMCAN2FOG_ROOT/images" """,
+                r"""source setenv -q""",
+                r"""echo 'Hint: use the `s2f` command in the subfolders of the `simulations` and `showcases` folders to run the simulations. For example: `cd simulations/EdgeScenario && s2f -c targetDc`'""",
+            ],
+            "build_commands": [r"""make makefiles && make -j$NIX_BUILD_CORES MODE=$BUILD_MODE"""],
+            "clean_commands": [r"""make clean MODE=$BUILD_MODE"""],
+            "options": {
+                "from-release": {
+                    "option_description": "Install from release tarball on GitHub",
+                    "option_category": "download",
+                    "option_is_default": True,
+                    "download_url": "https://github.com/UlyssesDeAguilar/Simcan2Fog/archive/refs/tags/s2f-1.2.0.tar.gz",
+                },
+                "from-git": {
+                    "option_description": "Install from git repo on GitHub",
+                    "option_category": "download",
+                    "option_is_default": False,
+                    "git_url": "https://github.com/UlyssesDeAguilar/Simcan2Fog.git",
+                    "git_branch": "s2f-1.2.0",
+                },
+            },
+        },
+
+        {
             # NOTE -> only built and tested in release, because omnetpp 3.3 has no distinct debug/release
             "name": "solarleach", "version": "1.01",
             "description": "A simulation of LEACH (Low-Energy Adaptive Clustering Hierarchy) cluster-based protocol for sensor networks with an extension to make it solar-aware.",

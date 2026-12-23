@@ -182,6 +182,7 @@ def make_inet_project_description(inet_version, omnetpp_versions):
 
 def get_all_inet_released_versions():
     return [ make_inet_project_description(inet_version, omnetpp_versions) for inet_version, omnetpp_versions in [
+        ["4.8.0", ["6.5.*", "6.4.*"]],
         ["4.7.0", ["6.5.*", "6.4.*", "6.4.0aipre2"]],
         ["4.6.0", ["6.5.*", "6.4.*", "6.3.*", "6.2.*", "6.4.0aipre2"]],
         # omnetpp-6.4 and later select nixos-26.05, whose ffmpeg-8 dropped the deprecated avcodec_close(); VoipStream (which we enable) still uses it:

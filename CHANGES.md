@@ -1,3 +1,15 @@
+## 0.37.0.261223
+
+### Database (Frameworks and Models)
+
+- inet: added inet-4.8.0, which requires omnetpp-6.4 or 6.5. It is a feature
+  release centered on standards conformance, with a reworked TCP model and
+  major IEEE 802.11 corrections. Many of its changes alter simulation results,
+  and several are backward incompatible; see the INET release notes and
+  migration guide. `inet-latest` now resolves to this version. The other
+  projects in the database, including simu5g-1.9.0, do not use it yet.
+
+
 ## 0.37.0.261210
 
 ### Database (Frameworks and Models)

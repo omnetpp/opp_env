@@ -12,6 +12,23 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+    - name: Extract the release notes from CHANGES.md
+      if: startsWith(github.ref, 'refs/tags/')
+      run: |
+        notes=$(awk -v heading="## $GITHUB_REF_NAME" '
+          /^## / { found = ($0 == heading); next }
+          found' CHANGES.md | sed '/./,$!d')
+        if [ -z "$notes" ]; then
+          echo "::error::CHANGES.md has no entry under the heading '## $GITHUB_REF_NAME'"
+          exit 1
+        fi
+        printf '%s\n' "$notes" > release-notes.md
+    - name: Store the release notes
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: actions/upload-artifact@v7
+      with:
+        name: release-notes
+        path: release-notes.md
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
@@ -82,6 +99,10 @@ jobs:
       with:
         name: python-package-distributions
         path: dist/
+    - name: Download the release notes
+      uses: actions/download-artifact@v8
+      with:
+        name: release-notes
     - name: Sign the dists with Sigstore
       uses: sigstore/gh-action-sigstore-python@v3.5.0
       with:
@@ -95,7 +116,7 @@ jobs:
         gh release create
         '${{ github.ref_name }}'
         --repo '${{ github.repository }}'
-        --notes ""
+        --notes-file release-notes.md
     - name: Upload artifact signatures to GitHub Release
       env:
         GITHUB_TOKEN: ${{ github.token }}

@@ -1,3 +1,13 @@
+## Unreleased
+
+### Database (Frameworks and Models)
+
+- simcan2fog: added simcan2fog-1.2.0, a new project in the database. It is an
+  INET-based model library for simulating cloud, fog and edge computing: virtual
+  machines and applications running in data centers and fog nodes, and the IoT
+  sensors, actuators and controllers that use them over the network.
+
+
 ## 0.37.0.261223
 
 ### Database (Frameworks and Models)
